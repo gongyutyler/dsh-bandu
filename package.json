@@ -1,0 +1,64 @@
+{
+  "name": "dsh-bandu",
+  "version": "1.16.0",
+  "description": "伴读：听 Agent 回复，随时插话，悬浮字幕与推荐草稿",
+  "type": "module",
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "dsh-better-sidebar",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-chat"
+      ]
+    }
+  },
+  "author": "gongyutyler",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gongyutyler/dsh-bandu.git"
+  },
+  "homepage": "https://github.com/gongyutyler/dsh-bandu#readme",
+  "bugs": {
+    "url": "https://github.com/gongyutyler/dsh-bandu/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "voice",
+    "realtime",
+    "tts",
+    "bandu"
+  ],
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "os": [
+    "darwin"
+  ],
+  "files": [
+    "*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "dsh-better-sidebar": ">=0.33.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}
